@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraWatch 智慧生活動態手錶 — 官方商品展示網站</title>
+    <style>
+        /* CSS3 網頁設計與排版 */
+        :root {
+            --primary-color: #1a252f;
+            --accent-color: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* 響應式：Hero 首頁展示區 */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 80vh;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* 請記得把剛剛生成的圖片跟這個 html 檔放在一起，檔名改為 watch.jpg */
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 商品詳細資訊區 */
+        .details {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .details h3 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            list-style-type: none;
+        }
+
+        .card ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .card ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        /* 價格區 */
+        .price-box {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+        }
+
+        .price-box .original {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .price-box .special {
+            font-size: 3rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* 聯絡表單區 */
+        .contact {
+            background-color: var(--bg-light);
+            padding: 4rem 2rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* 響應式手機板微調 (RWD) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+            nav a {
+                margin: 0 0.7rem;
+            }
+            .hero {
+                padding: 2rem 1rem;
+                text-align: center;
+            }
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AuraWatch</h1>
+        <nav>
+            <a href="#home">首頁</a>
+            <a href="#features">產品特色</a>
+            <a href="#contact">聯絡我們</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h2>時間，由你定義。<br>智慧，隨身而行。</h2>
+            <p>AuraWatch 不僅是一支手錶，更是你的全天候健康管家與極簡時尚配件。搭載最新動態感測技術，讓科技完美融入你的日常生活。</p>
+            <a href="#contact" class="btn">立即預約體驗</a>
+        </div>
+        <div class="hero-image">
+            <img src="watch.jpg" alt="AuraWatch 智慧手錶">
+        </div>
+    </section>
+
+    <section class="details" id="features">
+        <h3>產品核心價值</h3>
+        
+        <div class="grid">
+            <div class="card">
+                <h4>📊 核心智能功能</h4>
+                <ul>
+                    <li><strong>全天候健康監測：</strong>24小時心率、血氧飽和度及深度睡眠品質分析。</li>
+                    <li><strong>100+ 種運動模式：</strong>自動辨識跑步、騎行、瑜珈等運動，精準記錄數據。</li>
+                    <li><strong>智慧生活同步：</strong>訊息即時通知、腕上藍牙通話、行動支付。</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>⚙️ 硬體規格規格</h4>
+                <ul>
+                    <li><strong>螢幕：</strong>1.43 吋 AMOLED 視網膜高刷螢幕</li>
+                    <li><strong>續航力：</strong>日常使用模式下可達 14 天超長續航</li>
+                    <li><strong>材質：</strong>航太級鋁合金錶殼 / 抗菌親膚矽膠動態錶帶</li>
+                    <li><strong>防水等級：</strong>5ATM 專業防水（支援游泳配戴）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="price-box">
+            <p class="original">原價：NT$ 6,990</p>
+            <p class="special">期末限時特惠價：NT$ 4,990</p>
+            <p>※ 本作品利用生成式 AI 協助完成網頁設計與內容製作</p>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-form">
+            <h3 style="margin-bottom: 1.5rem;">填寫表單 預約體驗</h3>
+            <form id="watchForm">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="請輸入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">電子郵件</label>
+                    <input type="email" id="email" placeholder="請輸入您的 Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">意見留言</label>
+                    <textarea id="message" placeholder="留下您對 AuraWatch 的想法..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">提交訊息</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 智慧型手錶期末作品展示網站. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('watchForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單重整網頁
+            
+            // 獲取使用者輸入的值
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // 彈出成功互動視窗
+            alert(`謝謝您，${name}！我們已收到您的預約申請。稍後將發送確認信至：${email}`);
+            
+            // 清空表單
+            this.reset();
+        });
+    </script>
+</body>
+</html>
